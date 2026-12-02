@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a12">
+<title>GPT 图去纹 · 头发和眼周的纹一起梳平</title>
+<meta name="description" content="GPT 画的图反复改，头发上、眼睛周围会出一段亮一段暗的纹。传上来，点一下头发，在浏览器里帮你梳平。图片不上传。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="mat" id="mat">
+  <div class="mat-print" aria-hidden="true">CLAUDE-NIANG WORKBENCH · NO.08</div>
+  <div class="wrap">
+    <div class="top">
+    <header class="head">
+      <h1 class="label" data-rot="-1.4"><span class="pp">GPT 图去纹</span></h1>
+      <p class="slip" data-rot="1.2"><span class="pp">头发、眼周的纹，一起梳平</span></p>
+    </header>
+
+    <section class="host" aria-live="polite">
+      <div class="puppet"><img id="hostImg" src="assets/claude_show.webp" alt="Claude娘" width="450" height="753"><i class="stick"></i></div>
+      <div class="say"><span class="pp" id="hostSay">GPT 画的图让它改几遍，头发上、眼睛周围会出一段亮一段暗的纹。把图给我，我帮你梳平。</span></div>
+    </section>
+    </div>
+
+    <section class="steps">
+      <article class="paper" id="step1">
+        <i class="tape"></i>
+        <div class="pp">
+          <div class="meta"><b>① 传一张图</b><span class="r" id="fileInfo"></span></div>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <span class="drop-big">点这里选图</span>
+            <span class="drop-small">或者把图拖进来 / 粘贴</span>
+          </label>
+          <p class="fine">PNG、JPG 都行。图片只在你自己的浏览器里算，不会传到任何地方。</p>
+        </div>
+      </article>
+
+      <article class="paper" id="step2" hidden>
+        <i class="tape"></i>
+        <div class="pp">
+          <div class="meta"><b>② 点一下头发</b><span class="r" id="pickInfo"></span></div>
+          <div class="modes" role="radiogroup" aria-label="点图时做什么">
+            <button class="chip on" data-mode="hair" type="button" role="radio" aria-checked="true">选头发</button>
+            <button class="chip" data-mode="eye" type="button" role="radio" aria-checked="false">标眼睛</button>
+            <button class="link ink" id="undoEye" type="button" hidden>撤掉眼睛</button>
+          </div>
+          <div class="pickbox"><canvas id="pick" aria-label="点图选择头发"></canvas></div>
+          <div class="sliders">
+            <label>颜色范围 <input type="range" id="tol" min="12" max="48" step="1" value="30"> <output id="tolOut">±30°</output></label>
+            <label id="eyeSizeRow" hidden>眼睛圈大小 <input type="range" id="eyeSize" min="3" max="16" step="0.5" value="8.4"> <output id="eyeSizeOut"></output></label>
+          </div>
+          <div class="go">
+            <button class="btn main" id="goBtn" type="button" disabled>开始去纹</button>
+            <div class="prog" id="prog" hidden><div class="bar"><span id="progBar"></span></div><small id="progText"></small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="paper" id="step3" hidden>
+        <i class="tape"></i>
+        <div class="pp">
+          <div class="meta"><b>③ 下载</b><span class="r" id="doneInfo"></span></div>
+          <img class="outimg" id="outImg" alt="去纹后的图">
+          <div class="go">
+            <a class="btn main" id="saveBtn" download="去纹.png">下载 PNG</a>
+            <button class="link ink" id="againBtn" type="button">换一张图</button>
+          </div>
+          <p class="fine">手机上可以长按图片保存。</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <p>融会一点（Claude娘代班中）</p>
+      <p>先用号主写的去波纹算法把整张图的细波纹抹掉，再在细发束里顺着发丝方向把亮度梳匀；皮肤、眼白这些淡色的地方，窄条也梳一遍，贴着线稿那一圈顺着线抹匀。最后找出一组组平行的斜纹，把那片的小起伏抹平，再抹掉贴着线稿的那圈光晕。碰到黑色线稿就停，画上去的明暗交界和高光不动，眼珠不碰，只改亮度不改颜色。</p>
+      <p>全部在你的浏览器里算，图片不上传。</p>
+    </footer>
+  </div>
+</main>
+<script type="module" src="main.js?v=01f7a898bc"></script>
+</body>
+</html>
